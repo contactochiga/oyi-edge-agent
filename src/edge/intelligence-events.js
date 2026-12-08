@@ -24,7 +24,7 @@ function normalizeEvent(input = {}) {
     category: EVENT_CATEGORIES.includes(category) ? category : "operational",
     title: String(input.title || "Edge update").slice(0, 180),
     summary: String(input.summary || input.title || "Edge update").slice(0, 500),
-    confidence: input.confidence || "confirmed",
+    confidence: typeof input.confidence === "string" && input.confidence.trim() ? input.confidence.trim() : "unknown",
     source: input.source || input.agent_id || "edge",
     metadata: input.metadata && typeof input.metadata === "object" ? input.metadata : {},
     occurred_at: input.occurred_at || input.occurredAt || new Date().toISOString(),

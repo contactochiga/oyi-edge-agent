@@ -21,6 +21,11 @@ async function main() {
   assert.equal(event.surface, "edge");
   assert.equal(event.category, "camera");
   assert.equal(event.event_type, "camera_offline");
+  assert.equal(event.confidence, "unknown");
+  assert.equal(normalizeEvent({confidence:"confirmed"}).confidence,"confirmed");
+  assert.equal(normalizeEvent({confidence:"probable"}).confidence,"probable");
+  assert.equal(normalizeEvent({confidence:" "}).confidence,"unknown");
+  assert.equal(normalizeEvent({confidence:1}).confidence,"unknown");
 
   assert.equal(normalizeProvider("HikVision"), "hikvision");
   assert.equal(normalizeProtocol("RTSP"), "rtsp");
